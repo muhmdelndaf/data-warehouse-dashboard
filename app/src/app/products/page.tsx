@@ -29,7 +29,7 @@ export default function Products() {
       <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-3">
         <Card className="lg:col-span-2" title={t('topProducts')}>
           <DataTable
-            rows={view.topProducts} csvName="products" initialSort="sales" limit={60}
+            rows={view.topProducts} csvName="products" initialSort="sales" limit={60} nameLabel={t('product')}
             cols={[
               { key: 'sales', label: t('revenue'), numeric: true },
               { key: 'qty', label: t('units'), numeric: true },

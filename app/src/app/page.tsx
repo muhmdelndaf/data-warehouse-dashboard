@@ -67,20 +67,19 @@ export default function Overview() {
       <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-2">
         <Card title={t('topProducts')}>
           <DataTable
-            rows={view.topProducts} csvName="products" initialSort="sales" limit={8}
+            rows={view.topProducts} csvName="products" initialSort="sales" limit={8} nameLabel={t('product')}
             cols={[{ key: 'sales', label: t('revenue'), numeric: true }, { key: 'qty', label: t('units'), numeric: true }]}
           />
         </Card>
         <Card title={t('byCountry')}>
           <DataTable
-            rows={view.countries} csvName="countries" initialSort="sales" limit={8}
+            rows={view.countries} csvName="countries" initialSort="sales" limit={8} nameLabel={t('country')}
             cols={[{ key: 'sales', label: t('revenue'), numeric: true }, { key: 'customers', label: t('customersWord'), numeric: true }]}
           />
         </Card>
       </div>
 
       {IS_TECHNICAL && <Provenance />}
-      {!IS_TECHNICAL && <p className="mt-4 text-center text-[11px] text-white/30">{t('credit')}</p>}
     </>
   );
 }

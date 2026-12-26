@@ -25,8 +25,8 @@ export function Sheet({ open, title, onClose, children }: { open: boolean; title
 }
 
 export function Chip({
-  label, value, active, onClick,
-}: { label: string; value: string; active: boolean; onClick: () => void }) {
+  label, value, active, onClick, wide,
+}: { label: string; value: string; active: boolean; onClick: () => void; wide?: boolean }) {
   return (
     <button
       onClick={onClick}
@@ -37,7 +37,7 @@ export function Chip({
       }`}
     >
       <span className="text-white/40">{label}</span>
-      <span className="max-w-[8rem] truncate">{value}</span>
+      <span className={`${wide ? 'max-w-[13rem]' : 'max-w-[8rem]'} truncate`}>{value}</span>
       <svg viewBox="0 0 24 24" className="h-3 w-3 opacity-60" fill="currentColor" aria-hidden="true">
         <path d="M7 10l5 5 5-5z" />
       </svg>
@@ -112,7 +112,7 @@ export function FilterBar() {
     <>
       <div className="sticky top-0 z-20 -mx-4 mb-3 bg-ink/70 px-4 py-2 backdrop-blur-md md:mx-0 md:rounded-glass md:px-2">
         <div className="flex flex-wrap items-center gap-2 pb-1">
-          <Chip label={t('period')} value={periodLabel} active={!!(filters.from || filters.to)} onClick={() => setSheet('date')} />
+          <Chip label={t('period')} value={periodLabel} active={!!(filters.from || filters.to)} wide onClick={() => setSheet('date')} />
           <Chip label={t('country')} value={manyLabel(filters.countries, dicts.countries)} active={filters.countries.length > 0} onClick={() => setSheet('countries')} />
           <Chip label={t('category')} value={manyLabel(filters.cats, dicts.categories)} active={filters.cats.length > 0} onClick={() => setSheet('cats')} />
           <Chip label={t('line')} value={manyLabel(filters.lines, dicts.lines)} active={filters.lines.length > 0} onClick={() => setSheet('lines')} />

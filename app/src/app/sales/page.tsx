@@ -45,7 +45,7 @@ export default function Sales() {
         <Card title={t('yearly')}>
           <DataTable
             rows={view.yearly.map((y) => ({ key: String(y.y), name: String(y.y), sales: y.sales, orders: y.orders, customers: y.customers }))}
-            csvName="yearly" initialSort="name" limit={20}
+            csvName="yearly" initialSort="name" limit={20} nameLabel={t('year')}
             cols={[
               { key: 'sales', label: t('revenue'), numeric: true },
               { key: 'orders', label: t('orders'), numeric: true },

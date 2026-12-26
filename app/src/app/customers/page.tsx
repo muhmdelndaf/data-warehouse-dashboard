@@ -33,7 +33,7 @@ export default function Customers() {
       <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-2">
         <Card title={t('topCustomers')} hint={t('tapHint')}>
           <DataTable
-            rows={view.topCustomers} csvName="customers" initialSort="sales" limit={40}
+            rows={view.topCustomers} csvName="customers" initialSort="sales" limit={40} nameLabel={t('customer')}
             cols={[
               { key: 'sales', label: t('revenue'), numeric: true },
               { key: 'orders', label: t('orders'), numeric: true },

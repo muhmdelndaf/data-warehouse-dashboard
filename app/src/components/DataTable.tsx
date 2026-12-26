@@ -9,7 +9,7 @@ import { useStore } from '@/lib/view';
 export type Col = { key: string; label: string; numeric?: boolean; always?: boolean };
 
 export function DataTable({
-  rows, cols, nameKey = 'name', metaKey = 'meta', csvName, initialSort, limit = 40,
+  rows, cols, nameKey = 'name', metaKey = 'meta', csvName, initialSort, limit = 40, nameLabel,
 }: {
   rows: Record<string, any>[];
   cols: Col[];
@@ -18,6 +18,7 @@ export function DataTable({
   csvName: string;
   initialSort: string;
   limit?: number;
+  nameLabel?: string;
 }) {
   const { t, lang } = useLang();
   const { extra, setExtra } = useStore();
@@ -59,7 +60,7 @@ export function DataTable({
   };
 
   const exportCsv = () => {
-    const head = [t('customer'), ...cols.map((c) => c.label)];
+    const head = [nameLabel ?? t('customer'), ...cols.map((c) => c.label)];
     const lines = [head.join(',')];
     for (const r of sorted) {
       const cells = [r[nameKey], ...cols.map((c) => (c.key === 'meta' ? display(r[metaKey], lang) : r[c.key]))];
@@ -100,7 +101,7 @@ export function DataTable({
             <tr className="text-white/45">
               <th className="sticky top-0 bg-transparent px-1 py-1.5 text-start font-normal">
                 <button onClick={() => clickSort(nameKey)} className="flex items-center gap-1">
-                  {t('customer')}
+                  {nameLabel ?? t('customer')}
                   {sortKey === nameKey && <span className="text-emerald">{sortDir === 'asc' ? '↑' : '↓'}</span>}
                 </button>
               </th>
