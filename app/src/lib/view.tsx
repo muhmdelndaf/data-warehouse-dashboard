@@ -81,7 +81,9 @@ export function ViewProvider({ children }: { children: ReactNode }) {
   // keep the URL in step so a link carries the whole view
   useEffect(() => {
     if (!ds || !ready.current) return;
-    const q = new URLSearchParams();
+    // keep params we do not own (lang, and anything else a shared link carries)
+    const q = new URLSearchParams(window.location.search);
+    for (const key of ['from', 'to', 'c', 'k', 'l', 'sort', 'q']) q.delete(key);
     if (filters.from) q.set('from', filters.from);
     if (filters.to) q.set('to', filters.to);
     const names = (idx: number[], dict: string[]) => idx.map((i) => dict[i]).join(',');
