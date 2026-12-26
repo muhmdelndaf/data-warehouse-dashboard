@@ -31,7 +31,7 @@ export default function Customers() {
         </Card>
         <div className="grid grid-cols-1 gap-3">
           <Card title={t('byCountry')} hint={`${d.countries.length}`}>
-            <HBars data={d.countries.slice(0, 8)} nameKey="country" valueKey="total_customers" height={196} />
+            <HBars data={d.countries.slice(0, 8)} nameKey="country" valueKey="total_customers" height={240} />
           </Card>
           <Card title={t('newCustomers')} hint={`${d.new_customers.length} ${t('yearsCount')}`}>
             <YearBars data={d.new_customers.map((n) => ({ order_year: n.yr, total_sales: n.new_customers, total_orders: 0 }))}

@@ -9,7 +9,7 @@ import { useLang } from '@/lib/i18n';
 const EM = '#10B981', AM = '#F59E0B';
 const PALETTE = [EM, '#38BDF8', AM, '#A78BFA', '#2DD4BF', '#FB7185', '#FACC15', '#94A3B8'];
 
-const axis = { stroke: 'rgba(255,255,255,0.32)', fontSize: 10.5 };
+const axis = { stroke: 'rgba(255,255,255,0.36)', fontSize: 11 };
 const tip = {
   contentStyle: {
     background: 'rgba(12,17,23,0.92)', border: '1px solid rgba(255,255,255,0.12)',
