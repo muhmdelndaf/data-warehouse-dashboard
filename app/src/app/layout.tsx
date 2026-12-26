@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Inter, Cairo } from 'next/font/google';
 import './globals.css';
 import { LangProvider } from '@/lib/i18n';
+import { ViewProvider } from '@/lib/view';
 import Shell from '@/components/Shell';
 
 const latin = Inter({ subsets: ['latin'], variable: '--font-latin', display: 'swap' });
@@ -19,7 +20,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ar" dir="rtl" className={`${latin.variable} ${arabic.variable}`}>
       <body className="min-h-screen antialiased">
         <LangProvider>
-          <Shell>{children}</Shell>
+          <ViewProvider>
+            <Shell>{children}</Shell>
+          </ViewProvider>
         </LangProvider>
       </body>
     </html>

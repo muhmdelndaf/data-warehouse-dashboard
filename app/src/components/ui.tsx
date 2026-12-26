@@ -2,7 +2,7 @@
 import { ReactNode } from 'react';
 import { useLang } from '@/lib/i18n';
 import { IS_TECHNICAL } from '@/lib/variant';
-import { compact, display, num, pct } from '@/lib/format';
+import { compact, num } from '@/lib/format';
 
 export function PageHeader({ title, sub, right }: { title: string; sub: string; right?: ReactNode }) {
   return (
@@ -51,36 +51,19 @@ export function Empty() {
   );
 }
 
-/** A ranked row list that works at 390px: name, meta line, value, and a share bar. */
-export function RankList({
-  rows, nameKey, metaKey, valueKey, total, valueLabel,
-}: {
-  rows: Record<string, any>[]; nameKey: string; metaKey?: string; valueKey: string; total: number; valueLabel?: string;
-}) {
-  const { lang } = useLang();
-  if (!rows.length) return <Empty />;
-  const max = Math.max(...rows.map((r) => Number(r[valueKey]) || 0), 1);
+export function Skeleton() {
   return (
-    <ul className="flex flex-col">
-      {rows.map((r, i) => {
-        const v = Number(r[valueKey]) || 0;
-        const share = (v / max) * 100;
-        return (
-          <li key={i} className="border-t border-white/[0.06] py-2.5 first:border-0 first:pt-0">
-            <div className="flex items-baseline justify-between gap-3">
-              <div className="min-w-0">
-                <div className="truncate text-[13px] text-white/85">{display(r[nameKey], lang)}</div>
-                {metaKey && <div className="truncate text-[11px] text-white/40">{display(r[metaKey], lang)}</div>}
-              </div>
-              <div className="num shrink-0 text-end text-[13px] text-white/90">{num(v)}</div>
-            </div>
-            <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-white/[0.07]">
-              <div className="h-full rounded-full bg-emerald/70" style={{ width: `${Math.max(share, 1.5)}%` }} />
-            </div>
-          </li>
-        );
-      })}
-    </ul>
+    <div className="animate-pulse">
+      <div className="mb-3 h-6 w-40 rounded-lg bg-white/[0.07]" />
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        {[0, 1, 2, 3].map((i) => <div key={i} className="glass h-[92px]" />)}
+      </div>
+      <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-3">
+        <div className="glass h-[240px] lg:col-span-2" />
+        <div className="glass h-[240px]" />
+      </div>
+      <div className="glass mt-3 h-[220px]" />
+    </div>
   );
 }
 
