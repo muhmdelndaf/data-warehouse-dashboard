@@ -59,7 +59,7 @@ export function FilterBar() {
   const periodLabel = !filters.from && !filters.to
     ? t('allTime')
     : lang === 'ar'
-      ? `${t('from')} ${rangeFrom} ${t('to')} ${rangeTo}`
+      ? `${t('from')} \u2066${rangeFrom}\u2069 ${t('to')} \u2066${rangeTo}\u2069`
       : `${rangeFrom} → ${rangeTo}`;
   const manyLabel = (idx: number[], dict: string[]) =>
     idx.length === 0 ? t('all') : idx.length === 1 ? display(dict[idx[0]], lang) : `${idx.length} ${t('selected')}`;
