@@ -139,7 +139,7 @@ def main():
     INSERT INTO silver_erp_loc_a101
     SELECT replace(cid,'-',''),
            CASE WHEN trim(CNTRY)='DE' THEN 'Germany'
-                WHEN trim(CNTRY) IN ('US','USA') THEN 'United State'
+                WHEN trim(CNTRY) IN ('US','USA','United States') THEN 'United States'
                 WHEN trim(CNTRY) IS NULL OR trim(CNTRY)='' THEN 'N/a'
                 ELSE CNTRY END
     FROM bronze_erp_loc_a101

@@ -1,6 +1,7 @@
 'use client';
 import { ReactNode } from 'react';
 import { useLang } from '@/lib/i18n';
+import { IS_TECHNICAL } from '@/lib/variant';
 import { compact, display, num, pct } from '@/lib/format';
 
 export function PageHeader({ title, sub, right }: { title: string; sub: string; right?: ReactNode }) {
@@ -85,6 +86,7 @@ export function RankList({
 
 export function Provenance() {
   const { t } = useLang();
+  if (!IS_TECHNICAL) return null;
   return (
     <div className="glass-soft mt-4 p-4 text-[11.5px] leading-relaxed text-white/45">
       <div className="mb-1 text-[11px] uppercase tracking-[0.1em] text-white/55">{t('dataNote')}</div>

@@ -2,6 +2,7 @@
 import raw from '@/data/dashboard.json';
 import type { Dashboard } from '@/lib/types';
 import { useLang } from '@/lib/i18n';
+import { IS_TECHNICAL } from '@/lib/variant';
 import { compact, num } from '@/lib/format';
 import { Card, Kpi, PageHeader, RankList } from '@/components/ui';
 import { Donut, HBars, YearBars } from '@/components/charts';
@@ -16,7 +17,8 @@ export default function Customers() {
       <PageHeader title={t('customers')} sub={t('customersSub')} />
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Kpi label={t('customersCount')} value={num(k.total_customers)} foot={t('allGold')} accent />
+        <Kpi label={t('customersCount')} value={num(k.total_customers)}
+          foot={IS_TECHNICAL ? t('allGold') : `${d.countries.length} ${t('country')}`} accent />
         <Kpi label={t('purchasing')} value={num(k.purchasing_customers)} foot={`${t('orders')} ${num(k.total_orders)}`} />
         <Kpi label={t('revenuePerCustomer')} value={num(k.revenue_per_customer)} foot={num(k.total_sales)} />
         <Kpi label={t('byCountry')} value={num(d.countries.length)} foot={t('country')} />
@@ -38,9 +40,9 @@ export default function Customers() {
         </div>
       </div>
 
-      <div className="glass-soft mt-3 p-4 text-[11.5px] leading-relaxed text-white/45">
-        {t('noteUs')}
-      </div>
+      {IS_TECHNICAL && (
+        <div className="glass-soft mt-3 p-4 text-[11.5px] leading-relaxed text-white/45">{t('noteUs')}</div>
+      )}
 
       <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
         <Card title={t('genderSplit')} hint={t('revenue')}>

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-26T11:58:44+00:00",
+  "generated_at": "2026-12-26T12:20:30+00:00",
   "source_repo": "muhmdelndaf/data-warehouse-sql-server",
   "order_date_range": {
    "min_date": "2010-12-29",
@@ -491,16 +491,12 @@
  ],
  "countries": [
   {
-   "country": "United State",
-   "total_customers": 4091
+   "country": "United States",
+   "total_customers": 7482
   },
   {
    "country": "Australia",
    "total_customers": 3591
-  },
-  {
-   "country": "United States",
-   "total_customers": 3391
   },
   {
    "country": "United Kingdom",

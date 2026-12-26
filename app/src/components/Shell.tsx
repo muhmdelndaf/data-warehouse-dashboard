@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useLang } from '@/lib/i18n';
+import { IS_TECHNICAL } from '@/lib/variant';
 
 const items = [
   { href: '/', key: 'overview', d: 'M4 13h6V4H4v9Zm10 7h6v-9h-6v9ZM4 20h6v-5H4v5Zm10-11h6V4h-6v5Z' },
@@ -34,7 +35,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             </div>
             <div className="leading-tight">
               <div className="text-[15px] font-semibold tracking-tight">{t('app')}</div>
-              <div className="text-[11px] text-white/45">{t('tagline')}</div>
+              <div className="text-[11px] text-white/45">{IS_TECHNICAL ? t('tagline') : t('taglineClient')}</div>
             </div>
           </div>
           <nav className="flex flex-col gap-1">
@@ -49,6 +50,9 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             ))}
           </nav>
           <div className="hairline" />
+          {!IS_TECHNICAL && (
+            <div className="px-1 text-[11px] leading-relaxed text-white/40">{t('credit')}</div>
+          )}
           <button
             onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}
             className="glass-soft flex items-center justify-between px-3 py-2 text-[12px] text-white/70 transition-colors hover:text-white">
@@ -66,7 +70,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           </div>
           <div className="leading-tight">
             <div className="text-[14px] font-semibold">{t('app')}</div>
-            <div className="text-[10px] text-white/45">{t('tagline')}</div>
+            <div className="text-[10px] text-white/45">{IS_TECHNICAL ? t('tagline') : t('taglineClient')}</div>
           </div>
         </div>
         <button onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}
@@ -75,7 +79,12 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         </button>
       </header>
 
-      <main className="w-full flex-1 px-4 pb-28 pt-4 md:px-2 md:pb-10 md:pt-5">{children}</main>
+      <main className="w-full flex-1 px-4 pb-28 pt-4 md:px-2 md:pb-10 md:pt-5">
+        {children}
+        {!IS_TECHNICAL && (
+          <p className="mt-6 text-center text-[11px] text-white/30 md:hidden">{t('credit')}</p>
+        )}
+      </main>
 
       {/* mobile bottom bar */}
       <nav className="fixed inset-x-0 bottom-0 z-20 px-3 pb-[max(10px,env(safe-area-inset-bottom))] md:hidden">

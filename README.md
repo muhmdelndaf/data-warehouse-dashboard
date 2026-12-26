@@ -4,7 +4,8 @@ A Next.js + TypeScript + Tailwind + Recharts dashboard over the **Gold layer** o
 [`muhmdelndaf/data-warehouse-sql-server`](https://github.com/muhmdelndaf/data-warehouse-sql-server)
 (Bronze → Silver → Gold, CRM × ERP).
 
-Live: https://muhmdelndaf.github.io/data-warehouse-dashboard/
+- Client view (Arabic by default, RTL; English behind the toggle): https://muhmdelndaf.github.io/data-warehouse-dashboard/
+- Technical view (keeps the provenance block and the data notes): https://muhmdelndaf.github.io/data-warehouse-dashboard/technical/
 
 ## Where the numbers come from
 
@@ -32,8 +33,10 @@ Validation of the port against your own documented numbers:
 python3 etl/build_warehouse.py      # CSV -> bronze -> silver -> gold (SQLite)
 python3 etl/export_data.py          # gold -> app/src/data/dashboard.json
 cd app && npm install
-NEXT_PUBLIC_BASE_PATH=/data-warehouse-dashboard npm run build   # static export to app/out
+NEXT_PUBLIC_BASE_PATH=/data-warehouse-dashboard npm run build   # client build -> app/out
 cp -r app/out/. docs/               # GitHub Pages serves /docs on main
+NEXT_PUBLIC_VARIANT=technical NEXT_PUBLIC_BASE_PATH=/data-warehouse-dashboard/technical npm run build
+cp -r app/out/. docs/technical/     # technical build -> /technical/
 ```
 
 ## Stack

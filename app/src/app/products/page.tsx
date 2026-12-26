@@ -2,6 +2,7 @@
 import raw from '@/data/dashboard.json';
 import type { Dashboard } from '@/lib/types';
 import { useLang } from '@/lib/i18n';
+import { IS_TECHNICAL } from '@/lib/variant';
 import { compact, display, num, pct } from '@/lib/format';
 import { Card, Empty, Kpi, PageHeader, RankList } from '@/components/ui';
 import { Donut, HBars } from '@/components/charts';
@@ -16,7 +17,8 @@ export default function Products() {
       <PageHeader title={t('products')} sub={t('productsSub')} />
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Kpi label={t('productsCount')} value={num(k.total_products)} foot={t('allGold')} accent />
+        <Kpi label={t('productsCount')} value={num(k.total_products)}
+          foot={IS_TECHNICAL ? t('allGold') : `${d.categories.length} ${t('catsCount')}`} accent />
         <Kpi label={t('productsSold')} value={num(k.products_sold)} foot={`${t('units')} ${num(k.total_quantity)}`} />
         <Kpi label={t('byCategory')} value={num(d.categories.length)} foot={t('category')} />
         <Kpi label={t('subcats')} value={num(d.subcategories.length)} foot={`${d.categories.length} ${t('catsCount')}`} />
