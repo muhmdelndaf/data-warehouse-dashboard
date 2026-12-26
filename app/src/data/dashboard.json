@@ -1,0 +1,851 @@
+{
+ "meta": {
+  "generated_at": "2026-12-26T11:58:44+00:00",
+  "source_repo": "muhmdelndaf/data-warehouse-sql-server",
+  "order_date_range": {
+   "min_date": "2010-12-29",
+   "max_date": "2014-01-28"
+  },
+  "row_counts": {
+   "bronze_customers": 18494,
+   "bronze_products": 397,
+   "bronze_sales": 60398,
+   "gold_customers": 18484,
+   "gold_products": 295,
+   "gold_fact_sales": 60398
+  }
+ },
+ "kpi": {
+  "total_sales": 29355985,
+  "total_quantity": 60423,
+  "avg_price": 486.04,
+  "total_orders": 27659,
+  "products_sold": 130,
+  "purchasing_customers": 18484,
+  "total_customers": 18484,
+  "total_products": 295,
+  "avg_order_value": 1061.35,
+  "revenue_per_customer": 1588.18
+ },
+ "monthly": [
+  {
+   "order_year": 2010,
+   "order_month": 12,
+   "total_sales": 43419,
+   "total_orders": 14,
+   "total_quantity": 14
+  },
+  {
+   "order_year": 2011,
+   "order_month": 1,
+   "total_sales": 469795,
+   "total_orders": 144,
+   "total_quantity": 144
+  },
+  {
+   "order_year": 2011,
+   "order_month": 2,
+   "total_sales": 466307,
+   "total_orders": 144,
+   "total_quantity": 144
+  },
+  {
+   "order_year": 2011,
+   "order_month": 3,
+   "total_sales": 485165,
+   "total_orders": 150,
+   "total_quantity": 150
+  },
+  {
+   "order_year": 2011,
+   "order_month": 4,
+   "total_sales": 502042,
+   "total_orders": 157,
+   "total_quantity": 157
+  },
+  {
+   "order_year": 2011,
+   "order_month": 5,
+   "total_sales": 561647,
+   "total_orders": 174,
+   "total_quantity": 174
+  },
+  {
+   "order_year": 2011,
+   "order_month": 6,
+   "total_sales": 737793,
+   "total_orders": 230,
+   "total_quantity": 230
+  },
+  {
+   "order_year": 2011,
+   "order_month": 7,
+   "total_sales": 596710,
+   "total_orders": 188,
+   "total_quantity": 188
+  },
+  {
+   "order_year": 2011,
+   "order_month": 8,
+   "total_sales": 614516,
+   "total_orders": 193,
+   "total_quantity": 193
+  },
+  {
+   "order_year": 2011,
+   "order_month": 9,
+   "total_sales": 603047,
+   "total_orders": 185,
+   "total_quantity": 185
+  },
+  {
+   "order_year": 2011,
+   "order_month": 10,
+   "total_sales": 708164,
+   "total_orders": 221,
+   "total_quantity": 221
+  },
+  {
+   "order_year": 2011,
+   "order_month": 11,
+   "total_sales": 660507,
+   "total_orders": 208,
+   "total_quantity": 208
+  },
+  {
+   "order_year": 2011,
+   "order_month": 12,
+   "total_sales": 669395,
+   "total_orders": 222,
+   "total_quantity": 222
+  },
+  {
+   "order_year": 2012,
+   "order_month": 1,
+   "total_sales": 495363,
+   "total_orders": 252,
+   "total_quantity": 252
+  },
+  {
+   "order_year": 2012,
+   "order_month": 2,
+   "total_sales": 506992,
+   "total_orders": 260,
+   "total_quantity": 260
+  },
+  {
+   "order_year": 2012,
+   "order_month": 3,
+   "total_sales": 373478,
+   "total_orders": 212,
+   "total_quantity": 212
+  },
+  {
+   "order_year": 2012,
+   "order_month": 4,
+   "total_sales": 400324,
+   "total_orders": 219,
+   "total_quantity": 219
+  },
+  {
+   "order_year": 2012,
+   "order_month": 5,
+   "total_sales": 358866,
+   "total_orders": 207,
+   "total_quantity": 207
+  },
+  {
+   "order_year": 2012,
+   "order_month": 6,
+   "total_sales": 555142,
+   "total_orders": 318,
+   "total_quantity": 318
+  },
+  {
+   "order_year": 2012,
+   "order_month": 7,
+   "total_sales": 444533,
+   "total_orders": 246,
+   "total_quantity": 246
+  },
+  {
+   "order_year": 2012,
+   "order_month": 8,
+   "total_sales": 523887,
+   "total_orders": 294,
+   "total_quantity": 294
+  },
+  {
+   "order_year": 2012,
+   "order_month": 9,
+   "total_sales": 486149,
+   "total_orders": 269,
+   "total_quantity": 269
+  },
+  {
+   "order_year": 2012,
+   "order_month": 10,
+   "total_sales": 535125,
+   "total_orders": 313,
+   "total_quantity": 313
+  },
+  {
+   "order_year": 2012,
+   "order_month": 11,
+   "total_sales": 537918,
+   "total_orders": 324,
+   "total_quantity": 324
+  },
+  {
+   "order_year": 2012,
+   "order_month": 12,
+   "total_sales": 624454,
+   "total_orders": 355,
+   "total_quantity": 483
+  },
+  {
+   "order_year": 2013,
+   "order_month": 1,
+   "total_sales": 857509,
+   "total_orders": 632,
+   "total_quantity": 1677
+  },
+  {
+   "order_year": 2013,
+   "order_month": 2,
+   "total_sales": 771202,
+   "total_orders": 1421,
+   "total_quantity": 3454
+  },
+  {
+   "order_year": 2013,
+   "order_month": 3,
+   "total_sales": 1049732,
+   "total_orders": 1690,
+   "total_quantity": 4087
+  },
+  {
+   "order_year": 2013,
+   "order_month": 4,
+   "total_sales": 1045860,
+   "total_orders": 1612,
+   "total_quantity": 3979
+  },
+  {
+   "order_year": 2013,
+   "order_month": 5,
+   "total_sales": 1284456,
+   "total_orders": 1792,
+   "total_quantity": 4400
+  },
+  {
+   "order_year": 2013,
+   "order_month": 6,
+   "total_sales": 1642948,
+   "total_orders": 2007,
+   "total_quantity": 5025
+  },
+  {
+   "order_year": 2013,
+   "order_month": 7,
+   "total_sales": 1371595,
+   "total_orders": 1875,
+   "total_quantity": 4673
+  },
+  {
+   "order_year": 2013,
+   "order_month": 8,
+   "total_sales": 1545910,
+   "total_orders": 1964,
+   "total_quantity": 4848
+  },
+  {
+   "order_year": 2013,
+   "order_month": 9,
+   "total_sales": 1447324,
+   "total_orders": 1884,
+   "total_quantity": 4616
+  },
+  {
+   "order_year": 2013,
+   "order_month": 10,
+   "total_sales": 1673261,
+   "total_orders": 2131,
+   "total_quantity": 5304
+  },
+  {
+   "order_year": 2013,
+   "order_month": 11,
+   "total_sales": 1780688,
+   "total_orders": 2087,
+   "total_quantity": 5224
+  },
+  {
+   "order_year": 2013,
+   "order_month": 12,
+   "total_sales": 1874128,
+   "total_orders": 2192,
+   "total_quantity": 5520
+  },
+  {
+   "order_year": 2014,
+   "order_month": 1,
+   "total_sales": 45642,
+   "total_orders": 871,
+   "total_quantity": 1970
+  }
+ ],
+ "yearly": [
+  {
+   "order_year": 2010,
+   "total_sales": 43419,
+   "total_orders": 14,
+   "purchasing_customers": 14
+  },
+  {
+   "order_year": 2011,
+   "total_sales": 7075088,
+   "total_orders": 2216,
+   "purchasing_customers": 2216
+  },
+  {
+   "order_year": 2012,
+   "total_sales": 5842231,
+   "total_orders": 3269,
+   "purchasing_customers": 3255
+  },
+  {
+   "order_year": 2013,
+   "total_sales": 16344613,
+   "total_orders": 21287,
+   "purchasing_customers": 17427
+  },
+  {
+   "order_year": 2014,
+   "total_sales": 45642,
+   "total_orders": 871,
+   "purchasing_customers": 834
+  }
+ ],
+ "top_customers": [
+  {
+   "customer_key": 1133,
+   "customer_number": "AW00012132",
+   "customer_name": "Kaitlyn Henderson",
+   "country": "France",
+   "total_sales": 13294,
+   "total_orders": 5
+  },
+  {
+   "customer_key": 1302,
+   "customer_number": "AW00012301",
+   "customer_name": "Nichole Nara",
+   "country": "France",
+   "total_sales": 13294,
+   "total_orders": 5
+  },
+  {
+   "customer_key": 1309,
+   "customer_number": "AW00012308",
+   "customer_name": "Margaret He",
+   "country": "France",
+   "total_sales": 13268,
+   "total_orders": 5
+  },
+  {
+   "customer_key": 1132,
+   "customer_number": "AW00012131",
+   "customer_name": "Randall Dominguez",
+   "country": "France",
+   "total_sales": 13265,
+   "total_orders": 5
+  },
+  {
+   "customer_key": 1301,
+   "customer_number": "AW00012300",
+   "customer_name": "Adriana Gonzalez",
+   "country": "France",
+   "total_sales": 13242,
+   "total_orders": 5
+  },
+  {
+   "customer_key": 1322,
+   "customer_number": "AW00012321",
+   "customer_name": "Rosa Hu",
+   "country": "France",
+   "total_sales": 13215,
+   "total_orders": 5
+  },
+  {
+   "customer_key": 1125,
+   "customer_number": "AW00012124",
+   "customer_name": "Brandi Gill",
+   "country": "France",
+   "total_sales": 13195,
+   "total_orders": 5
+  },
+  {
+   "customer_key": 1308,
+   "customer_number": "AW00012307",
+   "customer_name": "Brad She",
+   "country": "France",
+   "total_sales": 13172,
+   "total_orders": 5
+  },
+  {
+   "customer_key": 1297,
+   "customer_number": "AW00012296",
+   "customer_name": "Francisco Sara",
+   "country": "France",
+   "total_sales": 13164,
+   "total_orders": 5
+  },
+  {
+   "customer_key": 434,
+   "customer_number": "AW00011433",
+   "customer_name": "Maurice Shan",
+   "country": "France",
+   "total_sales": 12904,
+   "total_orders": 6
+  },
+  {
+   "customer_key": 440,
+   "customer_number": "AW00011439",
+   "customer_name": "Janet Munoz",
+   "country": "France",
+   "total_sales": 12488,
+   "total_orders": 6
+  },
+  {
+   "customer_key": 242,
+   "customer_number": "AW00011241",
+   "customer_name": "Lisa Cai",
+   "country": "France",
+   "total_sales": 11468,
+   "total_orders": 7
+  },
+  {
+   "customer_key": 418,
+   "customer_number": "AW00011417",
+   "customer_name": "Lacey Zheng",
+   "country": "France",
+   "total_sales": 11248,
+   "total_orders": 7
+  },
+  {
+   "customer_key": 421,
+   "customer_number": "AW00011420",
+   "customer_name": "Jordan Turner",
+   "country": "France",
+   "total_sales": 11200,
+   "total_orders": 7
+  },
+  {
+   "customer_key": 243,
+   "customer_number": "AW00011242",
+   "customer_name": "Larry Munoz",
+   "country": "France",
+   "total_sales": 11067,
+   "total_orders": 7
+  },
+  {
+   "customer_key": 1656,
+   "customer_number": "AW00012655",
+   "customer_name": "Larry Vazquez",
+   "country": "France",
+   "total_sales": 10899,
+   "total_orders": 4
+  },
+  {
+   "customer_key": 2264,
+   "customer_number": "AW00013263",
+   "customer_name": "Kate Anand",
+   "country": "France",
+   "total_sales": 10871,
+   "total_orders": 4
+  },
+  {
+   "customer_key": 1324,
+   "customer_number": "AW00012323",
+   "customer_name": "Lawrence Alonso",
+   "country": "France",
+   "total_sales": 10836,
+   "total_orders": 4
+  },
+  {
+   "customer_key": 1334,
+   "customer_number": "AW00012333",
+   "customer_name": "Terrance Rodriguez",
+   "country": "France",
+   "total_sales": 10829,
+   "total_orders": 4
+  },
+  {
+   "customer_key": 1651,
+   "customer_number": "AW00012650",
+   "customer_name": "Aaron Wright",
+   "country": "France",
+   "total_sales": 10813,
+   "total_orders": 4
+  }
+ ],
+ "countries": [
+  {
+   "country": "United State",
+   "total_customers": 4091
+  },
+  {
+   "country": "Australia",
+   "total_customers": 3591
+  },
+  {
+   "country": "United States",
+   "total_customers": 3391
+  },
+  {
+   "country": "United Kingdom",
+   "total_customers": 1913
+  },
+  {
+   "country": "France",
+   "total_customers": 1810
+  },
+  {
+   "country": "Germany",
+   "total_customers": 1780
+  },
+  {
+   "country": "Canada",
+   "total_customers": 1571
+  },
+  {
+   "country": "N/a",
+   "total_customers": 337
+  }
+ ],
+ "top_products": [
+  {
+   "product_key": 122,
+   "product_number": "BK-M68B-46",
+   "product_name": "Mountain-200 Black- 46",
+   "category": "Bikes",
+   "subcategory": "Mountain Bikes",
+   "total_sales": 1373454,
+   "total_quantity": 620
+  },
+  {
+   "product_key": 121,
+   "product_number": "BK-M68B-42",
+   "product_name": "Mountain-200 Black- 42",
+   "category": "Bikes",
+   "subcategory": "Mountain Bikes",
+   "total_sales": 1363128,
+   "total_quantity": 614
+  },
+  {
+   "product_key": 123,
+   "product_number": "BK-M68S-38",
+   "product_name": "Mountain-200 Silver- 38",
+   "category": "Bikes",
+   "subcategory": "Mountain Bikes",
+   "total_sales": 1339394,
+   "total_quantity": 596
+  },
+  {
+   "product_key": 125,
+   "product_number": "BK-M68S-46",
+   "product_name": "Mountain-200 Silver- 46",
+   "category": "Bikes",
+   "subcategory": "Mountain Bikes",
+   "total_sales": 1301029,
+   "total_quantity": 580
+  },
+  {
+   "product_key": 120,
+   "product_number": "BK-M68B-38",
+   "product_name": "Mountain-200 Black- 38",
+   "category": "Bikes",
+   "subcategory": "Mountain Bikes",
+   "total_sales": 1294854,
+   "total_quantity": 582
+  },
+  {
+   "product_key": 124,
+   "product_number": "BK-M68S-42",
+   "product_name": "Mountain-200 Silver- 42",
+   "category": "Bikes",
+   "subcategory": "Mountain Bikes",
+   "total_sales": 1257368,
+   "total_quantity": 560
+  },
+  {
+   "product_key": 17,
+   "product_number": "BK-R93R-48",
+   "product_name": "Road-150 Red- 48",
+   "category": "Bikes",
+   "subcategory": "Road Bikes",
+   "total_sales": 1205786,
+   "total_quantity": 337
+  },
+  {
+   "product_key": 20,
+   "product_number": "BK-R93R-62",
+   "product_name": "Road-150 Red- 62",
+   "category": "Bikes",
+   "subcategory": "Road Bikes",
+   "total_sales": 1202208,
+   "total_quantity": 336
+  },
+  {
+   "product_key": 18,
+   "product_number": "BK-R93R-52",
+   "product_name": "Road-150 Red- 52",
+   "category": "Bikes",
+   "subcategory": "Road Bikes",
+   "total_sales": 1080556,
+   "total_quantity": 302
+  },
+  {
+   "product_key": 19,
+   "product_number": "BK-R93R-56",
+   "product_name": "Road-150 Red- 56",
+   "category": "Bikes",
+   "subcategory": "Road Bikes",
+   "total_sales": 1055510,
+   "total_quantity": 295
+  },
+  {
+   "product_key": 16,
+   "product_number": "BK-R93R-44",
+   "product_name": "Road-150 Red- 44",
+   "category": "Bikes",
+   "subcategory": "Road Bikes",
+   "total_sales": 1005418,
+   "total_quantity": 281
+  },
+  {
+   "product_key": 141,
+   "product_number": "BK-R89B-52",
+   "product_name": "Road-250 Black- 52",
+   "category": "Bikes",
+   "subcategory": "Road Bikes",
+   "total_sales": 734425,
+   "total_quantity": 319
+  },
+  {
+   "product_key": 143,
+   "product_number": "BK-R89R-58",
+   "product_name": "Road-250 Red- 58",
+   "category": "Bikes",
+   "subcategory": "Road Bikes",
+   "total_sales": 702666,
+   "total_quantity": 306
+  },
+  {
+   "product_key": 140,
+   "product_number": "BK-R89B-48",
+   "product_name": "Road-250 Black- 48",
+   "category": "Bikes",
+   "subcategory": "Road Bikes",
+   "total_sales": 691213,
+   "total_quantity": 298
+  },
+  {
+   "product_key": 139,
+   "product_number": "BK-R89B-44",
+   "product_name": "Road-250 Black- 44",
+   "category": "Bikes",
+   "subcategory": "Road Bikes",
+   "total_sales": 628384,
+   "total_quantity": 271
+  },
+  {
+   "product_key": 142,
+   "product_number": "BK-R89B-58",
+   "product_name": "Road-250 Black- 58",
+   "category": "Bikes",
+   "subcategory": "Road Bikes",
+   "total_sales": 622026,
+   "total_quantity": 270
+  },
+  {
+   "product_key": 158,
+   "product_number": "BK-T79U-46",
+   "product_name": "Touring-1000 Blue- 46",
+   "category": "Bikes",
+   "subcategory": "Touring Bikes",
+   "total_sales": 421968,
+   "total_quantity": 177
+  },
+  {
+   "product_key": 135,
+   "product_number": "BK-R79Y-40",
+   "product_name": "Road-350-W Yellow- 40",
+   "category": "Bikes",
+   "subcategory": "Road Bikes",
+   "total_sales": 418446,
+   "total_quantity": 246
+  },
+  {
+   "product_key": 162,
+   "product_number": "BK-T79Y-46",
+   "product_name": "Touring-1000 Yellow- 46",
+   "category": "Bikes",
+   "subcategory": "Touring Bikes",
+   "total_sales": 410048,
+   "total_quantity": 172
+  },
+  {
+   "product_key": 136,
+   "product_number": "BK-R79Y-42",
+   "product_name": "Road-350-W Yellow- 42",
+   "category": "Bikes",
+   "subcategory": "Road Bikes",
+   "total_sales": 399735,
+   "total_quantity": 235
+  }
+ ],
+ "categories": [
+  {
+   "category": "Bikes",
+   "total_sales": 28316272,
+   "total_quantity": 15205,
+   "total_orders": 15205
+  },
+  {
+   "category": "Accessories",
+   "total_sales": 699997,
+   "total_quantity": 36112,
+   "total_orders": 18208
+  },
+  {
+   "category": "Clothing",
+   "total_sales": 339716,
+   "total_quantity": 9106,
+   "total_orders": 7461
+  }
+ ],
+ "product_lines": [
+  {
+   "product_line": "Road",
+   "total_sales": 14622841,
+   "total_quantity": 15552
+  },
+  {
+   "product_line": "Mountain",
+   "total_sales": 10250882,
+   "total_quantity": 16911
+  },
+  {
+   "product_line": "Touring",
+   "total_sales": 3879135,
+   "total_quantity": 4590
+  },
+  {
+   "product_line": "Other sales",
+   "total_sales": 603127,
+   "total_quantity": 23370
+  }
+ ],
+ "gender": [
+  {
+   "gender": "Female",
+   "customers": 9128,
+   "total_sales": 14804068
+  },
+  {
+   "gender": "Male",
+   "customers": 9341,
+   "total_sales": 14522228
+  },
+  {
+   "gender": "n/a",
+   "customers": 15,
+   "total_sales": 29689
+  }
+ ],
+ "marital": [
+  {
+   "marital_status": "Married",
+   "customers": 10011,
+   "total_sales": 15185889
+  },
+  {
+   "marital_status": "Single",
+   "customers": 8473,
+   "total_sales": 14170096
+  }
+ ],
+ "new_customers": [
+  {
+   "yr": 2025,
+   "new_customers": 4352
+  },
+  {
+   "yr": 2026,
+   "new_customers": 14132
+  }
+ ],
+ "subcategories": [
+  {
+   "category": "Bikes",
+   "subcategory": "Road Bikes",
+   "total_sales": 14519438
+  },
+  {
+   "category": "Bikes",
+   "subcategory": "Mountain Bikes",
+   "total_sales": 9952254
+  },
+  {
+   "category": "Bikes",
+   "subcategory": "Touring Bikes",
+   "total_sales": 3844580
+  },
+  {
+   "category": "Accessories",
+   "subcategory": "Tires and Tubes",
+   "total_sales": 244634
+  },
+  {
+   "category": "Accessories",
+   "subcategory": "Helmets",
+   "total_sales": 225330
+  },
+  {
+   "category": "Clothing",
+   "subcategory": "Jerseys",
+   "total_sales": 173084
+  },
+  {
+   "category": "Clothing",
+   "subcategory": "Shorts",
+   "total_sales": 71330
+  },
+  {
+   "category": "Accessories",
+   "subcategory": "Bottles and Cages",
+   "total_sales": 56849
+  },
+  {
+   "category": "Accessories",
+   "subcategory": "Fenders",
+   "total_sales": 46662
+  },
+  {
+   "category": "Accessories",
+   "subcategory": "Hydration Packs",
+   "total_sales": 40315
+  },
+  {
+   "category": "Accessories",
+   "subcategory": "Bike Stands",
+   "total_sales": 39591
+  },
+  {
+   "category": "Accessories",
+   "subcategory": "Bike Racks",
+   "total_sales": 39360
+  }
+ ]
+}
