@@ -24,10 +24,10 @@ export default function Sales() {
       </div>
 
       <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-3">
-        <Card className="lg:col-span-2" title={t('monthlyRevenue')} hint={`${d.monthly.length} ${t('month')}`}>
+        <Card className="lg:col-span-2" title={t('monthlyRevenue')} hint={`${d.monthly.length} ${t('monthsCount')}`}>
           <RevenueArea data={d.monthly} />
         </Card>
-        <Card title={t('yearly')} hint={`${d.yearly.length} ${t('year')}`}>
+        <Card title={t('yearly')} hint={`${d.yearly.length} ${t('yearsCount')}`}>
           <YearBars data={d.yearly} />
         </Card>
       </div>

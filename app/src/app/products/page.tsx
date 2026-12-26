@@ -2,14 +2,14 @@
 import raw from '@/data/dashboard.json';
 import type { Dashboard } from '@/lib/types';
 import { useLang } from '@/lib/i18n';
-import { compact, num, pct } from '@/lib/format';
+import { compact, display, num, pct } from '@/lib/format';
 import { Card, Empty, Kpi, PageHeader, RankList } from '@/components/ui';
 import { Donut, HBars } from '@/components/charts';
 
 const d = raw as Dashboard;
 
 export default function Products() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const k = d.kpi;
   return (
     <>
@@ -19,7 +19,7 @@ export default function Products() {
         <Kpi label={t('productsCount')} value={num(k.total_products)} foot={t('allGold')} accent />
         <Kpi label={t('productsSold')} value={num(k.products_sold)} foot={`${t('units')} ${num(k.total_quantity)}`} />
         <Kpi label={t('byCategory')} value={num(d.categories.length)} foot={t('category')} />
-        <Kpi label={t('subcats')} value={num(d.subcategories.length)} foot={`${t('category')} ${d.categories.length}`} />
+        <Kpi label={t('subcats')} value={num(d.subcategories.length)} foot={`${d.categories.length} ${t('catsCount')}`} />
       </div>
 
       <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-3">
@@ -37,7 +37,7 @@ export default function Products() {
               <ul className="flex flex-col">
                 {d.categories.map((c) => (
                   <li key={c.category} className="flex items-baseline justify-between gap-3 border-t border-white/[0.06] py-2 first:border-0 first:pt-0">
-                    <span className="text-[12.5px] text-white/80">{c.category}</span>
+                    <span className="text-[12.5px] text-white/80">{display(c.category, lang)}</span>
                     <span className="num text-[12px] text-white/55">
                       {num(c.total_quantity)} · {pct(c.total_quantity, k.total_quantity)}
                     </span>

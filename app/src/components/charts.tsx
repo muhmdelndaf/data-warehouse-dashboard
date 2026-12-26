@@ -3,7 +3,8 @@ import {
   Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, ResponsiveContainer,
   Tooltip, XAxis, YAxis,
 } from 'recharts';
-import { compact, num, MONTHS } from '@/lib/format';
+import { compact, display, num, MONTHS } from '@/lib/format';
+import { useLang } from '@/lib/i18n';
 
 const EM = '#10B981', AM = '#F59E0B';
 const PALETTE = [EM, '#38BDF8', AM, '#A78BFA', '#2DD4BF', '#FB7185', '#FACC15', '#94A3B8'];
@@ -19,6 +20,7 @@ const tip = {
 };
 
 export function RevenueArea({ data }: { data: { order_year: number; order_month: number; total_sales: number }[] }) {
+  const { t } = useLang();
   const rows = data.map((d) => ({ label: `${String(d.order_year).slice(2)}·${MONTHS[d.order_month - 1]}`, v: d.total_sales }));
   if (!rows.length) return <div className="h-[190px]" />;
   return (
@@ -34,7 +36,7 @@ export function RevenueArea({ data }: { data: { order_year: number; order_month:
           <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
           <XAxis dataKey="label" {...axis} tickLine={false} interval={Math.max(0, Math.floor(rows.length / 6) - 1)} />
           <YAxis {...axis} tickLine={false} tickFormatter={(v: number) => compact(v)} width={40} />
-          <Tooltip {...tip} formatter={(v: number) => [num(v), 'revenue']} />
+          <Tooltip {...tip} formatter={(v: number) => [num(v), t('revenue')]} />
           <Area type="monotone" dataKey="v" stroke={EM} strokeWidth={1.6} fill="url(#revFill)" dot={false} isAnimationActive={false} />
         </AreaChart>
       </ResponsiveContainer>
@@ -42,7 +44,8 @@ export function RevenueArea({ data }: { data: { order_year: number; order_month:
   );
 }
 
-export function YearBars({ data }: { data: { order_year: number; total_sales: number; total_orders: number }[] }) {
+export function YearBars({ data, labelKey }: { data: { order_year: number; total_sales: number; total_orders: number }[]; labelKey?: string }) {
+  const { t } = useLang();
   if (!data.length) return <div className="h-[180px]" />;
   return (
     <div className="h-[180px] w-full" dir="ltr">
@@ -51,7 +54,7 @@ export function YearBars({ data }: { data: { order_year: number; total_sales: nu
           <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
           <XAxis dataKey="order_year" {...axis} tickLine={false} />
           <YAxis {...axis} tickLine={false} tickFormatter={(v: number) => compact(v)} width={40} />
-          <Tooltip {...tip} formatter={(v: number, n: string) => [num(v), n === 'total_sales' ? 'revenue' : 'orders']} />
+          <Tooltip {...tip} formatter={(v: number) => [num(v), labelKey ?? t('revenue')]} />
           <Bar dataKey="total_sales" radius={[6, 6, 0, 0]} fill={EM} maxBarSize={34} isAnimationActive={false} />
         </BarChart>
       </ResponsiveContainer>
@@ -62,6 +65,7 @@ export function YearBars({ data }: { data: { order_year: number; total_sales: nu
 export function Donut({
   data, nameKey, valueKey, centerLabel, centerValue,
 }: { data: Record<string, any>[]; nameKey: string; valueKey: string; centerLabel: string; centerValue: string }) {
+  const { lang } = useLang();
   if (!data.length) return <div className="h-[190px]" />;
   const sum = data.reduce((a, r) => a + (Number(r[valueKey]) || 0), 0);
   const shareOf = (name: string) => {
@@ -75,7 +79,7 @@ export function Donut({
           <Pie data={data} dataKey={valueKey} nameKey={nameKey} innerRadius={54} outerRadius={76} paddingAngle={2} stroke="none" isAnimationActive={false}>
             {data.map((_, i) => <Cell key={i} fill={PALETTE[i % PALETTE.length]} fillOpacity={0.9} />)}
           </Pie>
-          <Tooltip {...tip} formatter={(v: number, n: string) => [num(v), n]} />
+          <Tooltip {...tip} formatter={(v: number, n: string) => [num(v), display(n, lang)]} />
         </PieChart>
       </ResponsiveContainer>
       <div className="pointer-events-none absolute inset-x-0 top-[52px] text-center">
@@ -86,7 +90,7 @@ export function Donut({
         {data.map((r, i) => (
           <li key={i} className="flex items-center gap-1.5 text-[10.5px] text-white/60">
             <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ background: PALETTE[i % PALETTE.length] }} />
-            {String(r[nameKey])} <span className="num text-white/35">{shareOf(String(r[nameKey]))}</span>
+            {display(r[nameKey], lang)} <span className="num text-white/35">{shareOf(String(r[nameKey]))}</span>
           </li>
         ))}
       </ul>
@@ -97,6 +101,7 @@ export function Donut({
 export function HBars({
   data, nameKey, valueKey, height = 200,
 }: { data: Record<string, any>[]; nameKey: string; valueKey: string; height?: number }) {
+  const { lang } = useLang();
   if (!data.length) return <div style={{ height }} />;
   return (
     <div style={{ height }} className="w-full" dir="ltr">
@@ -105,8 +110,8 @@ export function HBars({
           <CartesianGrid stroke="rgba(255,255,255,0.06)" horizontal={false} />
           <XAxis type="number" {...axis} tickLine={false} tickFormatter={(v: number) => compact(v)} />
           <YAxis type="category" dataKey={nameKey} {...axis} tickLine={false} width={104}
-            tickFormatter={(v: string) => (v.length > 18 ? v.slice(0, 17) + '…' : v)} />
-          <Tooltip {...tip} formatter={(v: number, n: string) => [num(v), n]} />
+            tickFormatter={(v: string) => { const d = display(v, lang); return d.length > 18 ? d.slice(0, 17) + '…' : d; }} />
+          <Tooltip {...tip} formatter={(v: number, n: string) => [num(v), display(n, lang)]} />
           <Bar dataKey={valueKey} radius={[0, 6, 6, 0]} maxBarSize={16} isAnimationActive={false}>
             {data.map((_, i) => <Cell key={i} fill={i === 0 ? EM : 'rgba(16,185,129,0.55)'} />)}
           </Bar>

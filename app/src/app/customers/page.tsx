@@ -31,16 +31,15 @@ export default function Customers() {
           <Card title={t('byCountry')} hint={`${d.countries.length}`}>
             <HBars data={d.countries.slice(0, 8)} nameKey="country" valueKey="total_customers" height={196} />
           </Card>
-          <Card title={t('newCustomers')} hint={`${d.new_customers.length} ${t('year')}`}>
-            <YearBars data={d.new_customers.map((n) => ({ order_year: n.yr, total_sales: n.new_customers, total_orders: 0 }))} />
+          <Card title={t('newCustomers')} hint={`${d.new_customers.length} ${t('yearsCount')}`}>
+            <YearBars data={d.new_customers.map((n) => ({ order_year: n.yr, total_sales: n.new_customers, total_orders: 0 }))}
+              labelKey={t('newCustomersShort')} />
           </Card>
         </div>
       </div>
 
       <div className="glass-soft mt-3 p-4 text-[11.5px] leading-relaxed text-white/45">
-        <span className="text-white/65">United State (4,091) + United States (3,391)</span> — silver.erp_loc_a101 maps
-        &apos;US&apos;/&apos;USA&apos; to &apos;United State&apos;, but the ERP extract also carries the full spelling, so one country
-        lands in two rows. That is your source data showing through, not the dashboard.
+        {t('noteUs')}
       </div>
 
       <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">

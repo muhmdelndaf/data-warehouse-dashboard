@@ -16,7 +16,7 @@ export const viewport: Viewport = { themeColor: '#0B0F14', width: 'device-width'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" dir="ltr" className={`${latin.variable} ${arabic.variable}`}>
+    <html lang="ar" dir="rtl" className={`${latin.variable} ${arabic.variable}`}>
       <body className="min-h-screen antialiased">
         <LangProvider>
           <Shell>{children}</Shell>

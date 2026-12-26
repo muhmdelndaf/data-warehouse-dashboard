@@ -1,7 +1,7 @@
 'use client';
 import { ReactNode } from 'react';
 import { useLang } from '@/lib/i18n';
-import { compact, num, pct } from '@/lib/format';
+import { compact, display, num, pct } from '@/lib/format';
 
 export function PageHeader({ title, sub, right }: { title: string; sub: string; right?: ReactNode }) {
   return (
@@ -56,6 +56,7 @@ export function RankList({
 }: {
   rows: Record<string, any>[]; nameKey: string; metaKey?: string; valueKey: string; total: number; valueLabel?: string;
 }) {
+  const { lang } = useLang();
   if (!rows.length) return <Empty />;
   const max = Math.max(...rows.map((r) => Number(r[valueKey]) || 0), 1);
   return (
@@ -67,8 +68,8 @@ export function RankList({
           <li key={i} className="border-t border-white/[0.06] py-2.5 first:border-0 first:pt-0">
             <div className="flex items-baseline justify-between gap-3">
               <div className="min-w-0">
-                <div className="truncate text-[13px] text-white/85">{String(r[nameKey] ?? '—')}</div>
-                {metaKey && <div className="truncate text-[11px] text-white/40">{String(r[metaKey] ?? '—')}</div>}
+                <div className="truncate text-[13px] text-white/85">{display(r[nameKey], lang)}</div>
+                {metaKey && <div className="truncate text-[11px] text-white/40">{display(r[metaKey], lang)}</div>}
               </div>
               <div className="num shrink-0 text-end text-[13px] text-white/90">{num(v)}</div>
             </div>
@@ -88,9 +89,7 @@ export function Provenance() {
     <div className="glass-soft mt-4 p-4 text-[11.5px] leading-relaxed text-white/45">
       <div className="mb-1 text-[11px] uppercase tracking-[0.1em] text-white/55">{t('dataNote')}</div>
       <p>{t('dataNoteBody')}</p>
-      <p className="num mt-1.5">
-        repo muhmdelndaf/data-warehouse-sql-server · 18,494 CRM customers → 18,484 gold · 397 product rows → 295 current · 60,398 sales rows → 60,398 fact rows
-      </p>
+      <p className="num mt-1.5">{t('provLine')}</p>
     </div>
   );
 }

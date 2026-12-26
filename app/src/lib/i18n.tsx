@@ -25,6 +25,9 @@ const dict = {
     range: 'Order dates', rows: 'Gold rows', generated: 'Built', source: 'Source',
     customersLabel: 'customers', ordersLabel: 'orders', unitsLabel: 'units',
     allGold: 'Gold layer', emptyChart: 'Nothing to plot for this range.',
+    monthsCount: 'month', yearsCount: 'year', catsCount: 'category', newCustomersShort: 'new customers',
+    noteUs: 'United State (4,091) + United States (3,391) — silver.erp_loc_a101 maps US/USA to "United State", but the ERP extract also carries the full spelling, so one country lands in two rows. That is your source data showing through, not the dashboard.',
+    provLine: 'repo muhmdelndaf/data-warehouse-sql-server · 18,494 CRM customers → 18,484 gold · 397 product rows → 295 current · 60,398 sales rows → 60,398 fact rows',
   },
   ar: {
     app: 'مستودع البيانات', tagline: 'CRM × ERP · طبقة Gold',
@@ -47,17 +50,20 @@ const dict = {
     range: 'تواريخ الطلبات', rows: 'صفوف Gold', generated: 'تاريخ البناء', source: 'المصدر',
     customersLabel: 'عميل', ordersLabel: 'طلب', unitsLabel: 'وحدة',
     allGold: 'طبقة Gold', emptyChart: 'مفيش حاجة تترسم في المدى ده.',
+    monthsCount: 'شهر', yearsCount: 'سنة', catsCount: 'فئة', newCustomersShort: 'عميل جديد',
+    noteUs: '«United State» (4,091 عميل) و«United States» (3,391) نفس الدولة مقسومة على صفّين: سكربت silver.erp_loc_a101 بيحوّل US/USA لـ«United State»، وملف ERP فيه كمان الاسم الكامل، فالدولة الواحدة بتنزل في صفين. ده الداتا الأصلية ظاهرة، مش غلطة في الداشبورد.',
+    provLine: 'الريبو muhmdelndaf/data-warehouse-sql-server · 18,494 عميل CRM ← 18,484 في Gold · 397 صف منتج ← 295 حالي · 60,398 صف مبيعات ← 60,398 صف في fact',
   },
 } as const;
 
 export type Key = keyof typeof dict.en;
 
 const Ctx = createContext<{ lang: Lang; setLang: (l: Lang) => void; t: (k: Key) => string }>({
-  lang: 'en', setLang: () => {}, t: (k) => dict.en[k],
+  lang: 'ar', setLang: () => {}, t: (k) => dict.ar[k],
 });
 
 export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>('en');
+  const [lang, setLang] = useState<Lang>('ar'); // Arabic is the default; ?lang=en or the toggle switches to English
   useEffect(() => {
     // ?lang=ar gives a shareable Arabic (RTL) link; otherwise the last choice sticks.
     const q = new URLSearchParams(window.location.search).get('lang');
