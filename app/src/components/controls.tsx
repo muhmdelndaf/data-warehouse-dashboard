@@ -54,9 +54,13 @@ export function FilterBar() {
   if (!ds) return null;
 
   const dicts = ds.dims.dicts;
+  const rangeFrom = filters.from ?? ds.months[0];
+  const rangeTo = filters.to ?? ds.months[ds.months.length - 1];
   const periodLabel = !filters.from && !filters.to
     ? t('allTime')
-    : `${filters.from ?? ds.months[0]} → ${filters.to ?? ds.months[ds.months.length - 1]}`;
+    : lang === 'ar'
+      ? `${t('from')} ${rangeFrom} ${t('to')} ${rangeTo}`
+      : `${rangeFrom} → ${rangeTo}`;
   const manyLabel = (idx: number[], dict: string[]) =>
     idx.length === 0 ? t('all') : idx.length === 1 ? display(dict[idx[0]], lang) : `${idx.length} ${t('selected')}`;
 

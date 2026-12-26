@@ -79,7 +79,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         </button>
       </header>
 
-      <main className="w-full flex-1 px-4 pb-28 pt-4 md:px-2 md:pb-10 md:pt-5">
+      <main className="w-full flex-1 px-4 pb-[calc(9.5rem+env(safe-area-inset-bottom))] pt-4 md:px-2 md:pb-10 md:pt-5">
         {children}
         {!IS_TECHNICAL && (
           <p className="mt-6 text-center text-[11px] text-white/30 md:hidden">{t('credit')}</p>
@@ -87,7 +87,8 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       </main>
 
       {/* mobile bottom bar */}
-      <nav className="fixed inset-x-0 bottom-0 z-20 px-3 pb-[max(10px,env(safe-area-inset-bottom))] md:hidden">
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-20 h-28 bg-gradient-to-t from-ink via-ink/85 to-transparent md:hidden" />
+      <nav className="fixed inset-x-0 bottom-0 z-30 px-3 pb-[max(10px,env(safe-area-inset-bottom))] md:hidden">
         <div className="glass flex items-center justify-around px-1 py-2">
           {items.map((it) => (
             <Link key={it.href} href={it.href}

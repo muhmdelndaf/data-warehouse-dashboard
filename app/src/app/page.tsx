@@ -28,8 +28,8 @@ export default function Overview() {
       <div className="mb-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
         {[
           { label: t('insightBestYear'), main: bestYear ? String(bestYear.y) : '—', sub: bestYear ? `${compact(bestYear.sales)} · ${pct(bestYear.sales, k.sales)} ${t('ofRevenue')}` : '' },
-          { label: t('insightTopCategory'), main: topCat ? display(topCat.name, lang) : '—', sub: topCat ? `${pct(topCat.sales, k.sales)} ${t('ofRevenue')}` : '' },
-          { label: t('insightTopMarket'), main: topMarket ? display(topMarket.name, lang) : '—', sub: topMarket ? `${num(topMarket.customers)} ${t('customersWord')}` : '' },
+          { label: t('insightTopCategory'), main: topCat ? display(topCat.name, lang) : '—', sub: topCat ? `${compact(topCat.sales)} · ${pct(topCat.sales, k.sales)} ${t('ofRevenue')}` : '' },
+          { label: t('insightTopMarket'), main: topMarket ? display(topMarket.name, lang) : '—', sub: topMarket ? `${compact(topMarket.sales)} · ${pct(topMarket.sales, k.sales)} ${t('ofRevenue')}` : '' },
         ].map((it) => (
           <div key={it.label} className="glass rise flex items-baseline justify-between gap-3 px-4 py-3 sm:flex-col sm:items-start sm:gap-1">
             <span className="text-[10.5px] uppercase tracking-[0.09em] text-white/40">{it.label}</span>

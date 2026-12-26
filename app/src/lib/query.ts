@@ -221,17 +221,17 @@ export function computeView(ds: Dataset, f: Filters): View {
   const countries: Row[] = countryName.map((name, idx) => ({
     key: String(idx), name, sales: salesByCountry[idx], qty: 0,
     orders: ordersByCountry[idx], customers: custByCountry[idx],
-  })).filter((r) => r.customers > 0 || r.sales > 0);
+  })).filter((r) => r.customers > 0 || r.sales > 0).sort((a, b) => b.sales - a.sales);
 
   const categories: Row[] = catName.map((name, idx) => ({
     key: String(idx), name, sales: salesByCat[idx], qty: qtyByCat[idx],
     orders: ordersByCat[idx], customers: 0,
-  })).filter((r) => r.sales > 0 || r.qty > 0);
+  })).filter((r) => r.sales > 0 || r.qty > 0).sort((a, b) => b.sales - a.sales);
 
   const lines: Row[] = lineName.map((name, idx) => ({
     key: String(idx), name, sales: salesByLine[idx], qty: qtyByLine[idx],
     orders: ordersByLine[idx], customers: 0,
-  })).filter((r) => r.sales > 0 || r.qty > 0);
+  })).filter((r) => r.sales > 0 || r.qty > 0).sort((a, b) => b.sales - a.sales);
 
   const subcats: Row[] = subName.map((name, idx) => ({
     key: String(idx), name, sales: salesBySub[idx], qty: qtyBySub[idx],
